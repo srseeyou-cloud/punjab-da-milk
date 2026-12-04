@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FlaskConical, HeartHandshake, Recycle, ShieldCheck } from "lucide-react";
+import { HeartHandshake, Recycle, ShieldCheck, Truck } from "lucide-react";
 import { brand } from "@/lib/brand";
 
 /** Splits "10,000+" into 10000 and "+" so the number can count up. */
@@ -12,7 +12,7 @@ const parse = (v: string) => {
 
 const stats = [
   { icon: ShieldCheck, value: "0%", label: "Preservatives & hormones", sub: "No oxytocin, no antibiotics in milk" },
-  { icon: FlaskConical, value: "26+", label: "Daily quality tests", sub: "Fat, SNF and adulteration, every batch" },
+  { icon: Truck, value: "7 AM", label: "Doorstep delivery", sub: `Every morning in ${brand.city}` },
   // PLACEHOLDER: family count comes from lib/brand.ts and must be real before you promote the site
   { icon: HeartHandshake, value: brand.families, label: "Happy families", sub: `Across ${brand.city}` },
   { icon: Recycle, value: "100%", label: "Glass bottle delivery", sub: "Sterilised, collected and reused" },

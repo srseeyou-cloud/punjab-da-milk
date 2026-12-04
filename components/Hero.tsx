@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { ArrowRight, BadgeCheck, Calculator, Clock, FlaskConical, Leaf, Milk } from "lucide-react";
+import { ArrowRight, Calculator, Clock, Leaf, Milk, Truck } from "lucide-react";
 import { brand, waLink } from "@/lib/brand";
 import { images } from "@/lib/data";
 import { GheePot, MilkBottle } from "./Illustrations";
@@ -10,7 +10,7 @@ import { Photo } from "./Photo";
 const badges = [
   { icon: Leaf, text: "No Hormones, No Oxytocin" },
   { icon: Milk, text: "Glass Bottles Only" },
-  { icon: FlaskConical, text: "26+ Daily Purity Tests" },
+  { icon: Truck, text: `Delivered Before ${brand.deliveryCutoff}` },
   { icon: Clock, text: "Cold-Chain at 4°C" },
 ];
 
@@ -90,24 +90,6 @@ export function Hero() {
               fallback={<HeroVisual />}
             />
           </div>
-          {/* live batch chip */}
-          <div className="absolute -bottom-6 left-4 w-56 animate-float rounded-2xl border border-white/50 bg-white/85 p-3.5 text-earth shadow-lift backdrop-blur-md sm:-left-8">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-forest-600">
-              <span>Today&apos;s batch</span>
-              <span className="rounded-full bg-forest/10 px-2 py-0.5 font-mono normal-case tracking-normal">{brand.batchPrefix}-0824</span>
-            </div>
-            <div className="num mt-2 flex items-baseline gap-4 text-sm">
-              <span>
-                <b className="font-display text-xl text-forest">4.2%</b> FAT
-              </span>
-              <span>
-                <b className="font-display text-xl text-forest">8.7%</b> SNF
-              </span>
-            </div>
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-forest-600">
-              <BadgeCheck className="h-3.5 w-3.5" /> 0 adulterants detected
-            </p>
-          </div>
           <div className="absolute -top-4 right-4 hidden animate-float-late items-center gap-2 rounded-full bg-ghee px-4 py-2 text-sm font-bold text-forest shadow-lift sm:flex">
             <Clock className="h-4 w-4" aria-hidden /> Before {brand.deliveryCutoff}
           </div>
@@ -162,7 +144,7 @@ function HeroVisual() {
         </defs>
         <circle cx="60" cy="60" r="58" fill="none" stroke="#FFD54F" strokeOpacity=".5" strokeDasharray="2 4" />
         <text fontSize="10" fontWeight="700" letterSpacing="2.2" fill="#FDFCF7" fontFamily="Plus Jakarta Sans, sans-serif">
-          <textPath href={`#r${id}`}>LAB TESTED DAILY · 26 POINTS ·</textPath>
+          <textPath href={`#r${id}`}>FARM FRESH · GLASS BOTTLES ·</textPath>
         </text>
         <path d="M60 44c0 0-10 12-10 18a10 10 0 0 0 20 0c0-6-10-18-10-18Z" fill="#FFD54F" />
       </svg>

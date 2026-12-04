@@ -29,3 +29,4 @@ Format: `YYYY-MM-DD · tool · branch` then what changed and what's left.
 - Real photos in `public/images/` (bottles, delivery scooter with number plate blurred, flyer). New `DeliveryAreas.tsx` section for Jalandhar areas; footer pin-code checker replaced by the area list.
 - **Left to do:** FSSAI number, address, real reviews, family count.
 - 2026-12-04 (Claude Code): moved WhatsApp order button to the left (desktop floating button + first in phone bottom bar), per Sourav.
+- 2026-12-04 (Claude Code): real dairy address + Google Maps link in footer; removed FSSAI badge and all lab-test / lab-report claims (hero chip, 26+ tests, batch-trace section, taglines) per Sourav, to stay legally safe. Left: reviews, '10,000+ families', paneer/dahi/lassi prices.

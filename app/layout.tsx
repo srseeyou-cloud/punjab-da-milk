@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: brand.siteUrl, siteName: brand.name },
   title: `${brand.name} | Farm-fresh A2 milk in glass bottles`,
   description:
-    "Fresh, chilled A2 Sahiwal cow and Murrah buffalo milk from Punjab, lab-tested every morning and delivered in glass bottles before 7 AM.",
+    "Fresh, chilled A2 Sahiwal cow and Murrah buffalo milk from Punjab, chilled at the farm and delivered in glass bottles before 7 AM.",
 };
 
 export const viewport: Viewport = { themeColor: "#1B5E20" };

@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, lineHeight: 1.05, maxWidth: 950 }}>Pure A2 milk, at your door before 7 AM.</div>
           <div style={{ fontSize: 32, color: "#FFD54F" }}>{brand.shortTagline}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, opacity: 0.75 }}>{`Glass bottles · Lab-tested every batch · ${brand.domain}`}</div>
+        <div style={{ display: "flex", fontSize: 26, opacity: 0.75 }}>{`Glass bottles · Farm fresh · ${brand.domain}`}</div>
       </div>
     ),
     size,
