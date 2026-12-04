@@ -24,7 +24,7 @@ Format: `YYYY-MM-DD · tool · branch` then what changed and what's left.
 - **Left to do:** real photos, WhatsApp/FSSAI/address/prices, real reviews (all still PLACEHOLDER).
 
 ## 2026-12-04 · Claude · content/prices-contact
-- Real prices from Sourav: cow milk ₹75/L, A2 Sahiwal ₹120/L, buffalo ₹95/L, desi cow ghee ₹850, Sahiwal bilona ghee ₹1150 (assumed per 500 ml, to confirm). Calculator now has 3 milk types.
+- Real prices from Sourav: cow milk ₹75/L, A2 Sahiwal ₹120/L, buffalo ₹95/L, desi cow ghee ₹850, Sahiwal bilona ghee ₹1150 (per kg, confirmed by Sourav). Calculator now has 3 milk types.
 - Real WhatsApp/call number +91 75082 44127 in `lib/brand.ts`.
 - Real photos in `public/images/` (bottles, delivery scooter with number plate blurred, flyer). New `DeliveryAreas.tsx` section for Jalandhar areas; footer pin-code checker replaced by the area list.
-- **Left to do:** FSSAI number, address, real reviews, family count; confirm ghee pack size.
+- **Left to do:** FSSAI number, address, real reviews, family count.
