@@ -18,7 +18,7 @@ const MONTHLY_DISCOUNT = 0.15;
 const suggestLitres = (members: number) => Math.max(0.5, Math.round(members * 0.25 * 2) / 2);
 
 export function PlanBuilder() {
-  const [type, setType] = useState<MilkType>("cow");
+  const [type, setType] = useState<MilkType>("sahiwal");
   const [members, setMembers] = useState(4);
   const [qty, setQty] = useState(suggestLitres(4));
   const [freq, setFreq] = useState<Freq>("daily");
@@ -84,7 +84,7 @@ export function PlanBuilder() {
         <div className="rounded-[2rem] bg-cream p-5 text-ink shadow-lift sm:p-8">
           <fieldset>
             <legend className="text-sm font-semibold text-forest">1. Select milk type</legend>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
               {(Object.keys(milkPrices) as MilkType[]).map((m) => {
                 const active = type === m;
                 return (
@@ -93,19 +93,21 @@ export function PlanBuilder() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setType(m)}
-                    className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition sm:p-4 ${
+                    className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-2.5 text-center transition sm:flex-row sm:p-3 sm:text-left ${
                       active ? "border-forest bg-forest/[0.04]" : "border-forest/10 hover:border-forest/30"
                     }`}
                   >
                     <MilkBottle
-                      className="h-16 w-7 shrink-0"
-                      {...(m === "buffalo" ? { milk: "#FFF7E2", cap: "#2E7D32", label: "A+", sub: "BUFFALO", level: 100 } : {})}
+                      className="h-14 w-6 shrink-0"
+                      {...(m === "buffalo"
+                        ? { milk: "#FFF7E2", cap: "#2E7D32", label: "A+", sub: "BUFFALO", level: 100 }
+                        : m === "cow"
+                          ? { label: "Cow", sub: "FRESH" }
+                          : {})}
                     />
                     <span className="min-w-0">
-                      <span className="block font-semibold leading-tight text-forest">
-                        {m === "cow" ? "A2 Cow Milk" : "Pure Buffalo Milk"}
-                      </span>
-                      <span className="num text-sm text-earth/70">{inr(milkPrices[m].perLitre)} / L</span>
+                      <span className="block text-sm font-semibold leading-tight text-forest">{milkPrices[m].short}</span>
+                      <span className="num text-sm text-earth/70">{inr(milkPrices[m].perLitre)}/L</span>
                     </span>
                   </button>
                 );

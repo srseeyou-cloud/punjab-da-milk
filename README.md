@@ -27,7 +27,6 @@ To rename the brand, change `name` and `batchPrefix` in `lib/brand.ts`. Nothing 
 ## Replace before launch (all placeholders)
 
 **lib/brand.ts**
-- `whatsapp` and `phoneDisplay`: real WhatsApp business number
 - `email` (hello@punjabdamilk.com is set, but needs a mailbox: Zoho Mail free plan or Google Workspace)
 - `fssai`: 14-digit FSSAI licence number
 - `farmAddress`
@@ -35,11 +34,11 @@ To rename the brand, change `name` and `batchPrefix` in `lib/brand.ts`. Nothing 
 - `social` links (empty ones are hidden in the footer)
 
 **lib/data.ts**
-- All prices (milk ₹110/₹90 per L, ghee, paneer, dahi, lassi), bottle deposits, fat %
-- `images` and product `image`: Unsplash stock photos. Swap in real photos of your own farm, cattle and products
+- Paneer, dahi and lassi prices, bottle deposits, fat % (milk and ghee prices are real since 2026-12-04)
+- `images` and product `image`: some are still Unsplash stock photos. Real photos go in `public/images/`
 - `batches`: demo lab reports. Connect to the real lab system or remove the sample codes
 - `testimonials`: invented names and quotes. Replace with real customers (with permission). The nutritionist quote must come from a real professional
-- `pincodes`: real serviceable areas
+- `deliveryAreas`: Jalandhar areas from the flyer; add new ones here
 - `journey` and FAQ answers: check timings (4:00 AM milking, 4:20 AM chilling) and claims match how the farm really works
 
 **Claims to confirm with a food-law adviser**

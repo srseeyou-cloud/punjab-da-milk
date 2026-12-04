@@ -22,3 +22,9 @@ Format: `YYYY-MM-DD · tool · branch` then what changed and what's left.
 - Premium redesign on Sourav's brief: grass-green / butter-yellow palette (tokens in tailwind.config.ts), photo hero with new Hinglish headline, announcement bar "First Trial Pack FREE on 1st Monthly Subscription", trust counter cards (`TrustStats.tsx`), interactive 04:00–07:00 AM farm timeline, family-size slider in the plan calculator, product photos + quick-view subscribe popup (native `<dialog>`), lassi product, avatar review cards, new FAQ on delivery time, floating WhatsApp (desktop) and call button in the mobile bar.
 - Photos are Unsplash URLs in `lib/data.ts`; `Photo.tsx` falls back to the SVG art if one fails to load.
 - **Left to do:** real photos, WhatsApp/FSSAI/address/prices, real reviews (all still PLACEHOLDER).
+
+## 2026-12-04 · Claude · content/prices-contact
+- Real prices from Sourav: cow milk ₹75/L, A2 Sahiwal ₹120/L, buffalo ₹95/L, desi cow ghee ₹850, Sahiwal bilona ghee ₹1150 (assumed per 500 ml, to confirm). Calculator now has 3 milk types.
+- Real WhatsApp/call number +91 75082 44127 in `lib/brand.ts`.
+- Real photos in `public/images/` (bottles, delivery scooter with number plate blurred, flyer). New `DeliveryAreas.tsx` section for Jalandhar areas; footer pin-code checker replaced by the area list.
+- **Left to do:** FSSAI number, address, real reviews, family count; confirm ghee pack size.

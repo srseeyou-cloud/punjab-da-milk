@@ -14,7 +14,7 @@ const stats = [
   { icon: ShieldCheck, value: "0%", label: "Preservatives & hormones", sub: "No oxytocin, no antibiotics in milk" },
   { icon: FlaskConical, value: "26+", label: "Daily quality tests", sub: "Fat, SNF and adulteration, every batch" },
   // PLACEHOLDER: family count comes from lib/brand.ts and must be real before you promote the site
-  { icon: HeartHandshake, value: brand.families, label: "Happy families", sub: "Across Punjab and NCR" },
+  { icon: HeartHandshake, value: brand.families, label: "Happy families", sub: `Across ${brand.city}` },
   { icon: Recycle, value: "100%", label: "Glass bottle delivery", sub: "Sterilised, collected and reused" },
 ];
 
