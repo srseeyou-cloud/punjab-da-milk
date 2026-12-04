@@ -36,7 +36,7 @@ export function PurityJourney() {
           </div>
           <p className="max-w-lg text-lg leading-relaxed text-earth/75 lg:justify-self-end">
             We are a family farm in Punjab that got tired of not knowing what was in our own children&apos;s milk. So we
-            kept our own Sahiwal and Murrah herd, built our own lab, and now deliver the same milk to you.
+            kept our own Sahiwal and Murrah herd, and now deliver the same milk to you.
           </p>
         </div>
 
@@ -110,7 +110,6 @@ const compare = [
   { k: "Source", pouch: "Pooled from many villages", ours: "Our own herd, one farm" },
   { k: "Packaging", pouch: "Single-use plastic", ours: "Sterilised glass, reused" },
   { k: "Milk powder or added fat", pouch: "Often standardised", ours: "Never" },
-  { k: "Lab report you can see", pouch: "No", ours: "Every batch, by QR" },
 ];
 
 export function PurityPromise() {
@@ -121,8 +120,8 @@ export function PurityPromise() {
           <p className="eyebrow">Milk purity guarantee</p>
           <h2 className="h2 mt-3">Zero is the only number we accept.</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-earth/75">
-            Every morning&apos;s milk goes through 26 tests in our on-farm lab before a single bottle is filled. If any
-            test fails, that batch never leaves the farm.
+            Nothing is added and nothing is taken out. The milk is chilled straight after milking and goes into clean
+            glass bottles the same morning.
           </p>
           <div className="relative mt-8 h-56 overflow-hidden rounded-[1.75rem] bg-forest-50 sm:h-64">
             <Photo
@@ -142,8 +141,8 @@ export function PurityPromise() {
               </li>
             ))}
           </ul>
-          <a href="#trace" className="btn-primary mt-8">
-            Check today&apos;s lab report <ArrowRight className="h-4 w-4" />
+          <a href="#plan" className="btn-primary mt-8">
+            Try the 3-day trial <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 

@@ -1,7 +1,8 @@
 import { brand } from "./brand";
 
 /* Milk and ghee prices are real (from Sourav, 2026-12-04).
-   PLACEHOLDER: paneer, dahi and lassi prices, fat values and lab numbers are still sample data. */
+   PLACEHOLDER: paneer, dahi and lassi prices, fat values and lab numbers are still sample data.
+   The batch/lab-report section (components/BatchTrace.tsx) is switched off until real lab reports exist. */
 
 export type MilkType = "cow" | "sahiwal" | "buffalo";
 
@@ -61,7 +62,7 @@ export const products: {
     unit: "per litre",
     deposit: "₹50 refundable bottle deposit",
     note: "Light, naturally sweet and easy on the stomach. The one kids ask for.",
-    tag: "Lab Tested A2",
+    tag: "A2 Sahiwal",
     image: { src: u("1528750997573-59b89d56f4f7", 600), alt: "Glass bottle of fresh A2 desi cow milk" },
   },
   {
@@ -155,8 +156,8 @@ export const journey = [
   },
   {
     time: "06:00 AM",
-    title: "26+ purity tests",
-    body: "Our on-farm lab checks every batch for fat, SNF, added water, urea, starch, detergent and more. A failed batch never leaves the farm.",
+    title: "Filled in glass",
+    body: "The chilled milk is filled into sterilised glass bottles and sealed. No plastic, no preservatives, nothing added.",
     icon: "shield",
   },
   {
@@ -293,7 +294,7 @@ export const faqs = [
   },
   {
     q: "How is this different from plastic pouch milk?",
-    a: "Pouch milk is usually pooled from many villages, travels for one to three days, and may be standardised or made partly from milk powder. Ours comes from our own herd, reaches you within hours of milking, never touches plastic, and every batch has a public lab report.",
+    a: "Pouch milk is usually pooled from many villages, travels for one to three days, and may be standardised or made partly from milk powder. Ours comes from our own herd, reaches you within hours of milking and never touches plastic.",
   },
   {
     q: "Can I pause my subscription when going on vacation?",

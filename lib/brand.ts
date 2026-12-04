@@ -6,7 +6,7 @@ export const brand = {
   name: "Punjab Da Milk",
   /** Prefix for batch codes on bottle caps, e.g. PDM-0824 */
   batchPrefix: "PDM",
-  tagline: "Punjab ke khet se seedha aapki rasoi tak — 100% Pure, Untouched & Lab-Tested",
+  tagline: "Punjab ke khet se seedha aapki rasoi tak — 100% Pure & Untouched",
   shortTagline: "Punjab ke khet se seedha aapki rasoi tak",
 
   // WhatsApp and call number, digits only with country code (from Sourav, 2026-12-04)
@@ -16,10 +16,9 @@ export const brand = {
   siteUrl: "https://punjabdamilk.com",
   // Works only after a mailbox is set up for the domain (e.g. Zoho Mail or Google Workspace)
   email: "hello@punjabdamilk.com",
-  // PLACEHOLDER: 14-digit FSSAI licence number
-  fssai: "1XXXXXXXXXXXXX",
-  // PLACEHOLDER
-  farmAddress: "Farm No. __, Village ______, Tehsil ______, District ______, Punjab 14XXXX",
+  // Dairy address and Google Maps link (from Sourav, 2026-12-04)
+  farmAddress: "Jamsher Dairy Complex, Chitewani, Jalandhar, Punjab 144001",
+  mapsUrl: "https://share.google/ZbHxtSZBo2VnRqAwe",
   // PLACEHOLDER: only publish once you have real reviews to back it
   rating: "4.9",
   families: "10,000+",

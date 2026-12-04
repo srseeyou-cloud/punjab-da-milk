@@ -1,6 +1,6 @@
 "use client";
 
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Youtube } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import { brand, waLink } from "@/lib/brand";
 import { deliveryAreas } from "@/lib/data";
 import { Logo } from "./Illustrations";
@@ -32,20 +32,23 @@ export function Footer() {
             <span className="font-display text-2xl">{brand.name}</span>
           </a>
           <p className="mt-4 max-w-xs font-display text-lg italic text-cream/80">{brand.tagline}</p>
-          <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-cream/20 bg-cream/5 px-4 py-3">
-            <ShieldCheck className="h-7 w-7 text-ghee-light" aria-hidden />
-            <span className="text-sm leading-tight">
-              <span className="block text-xs uppercase tracking-wider text-cream/60">FSSAI Lic. No.</span>
-              <span className="num font-mono font-semibold">{brand.fssai}</span>
-            </span>
-          </div>
         </div>
 
         <div className="space-y-5 text-sm">
           <p className="eyebrow !text-ghee-light">Visit &amp; contact</p>
           <p className="flex gap-3 text-cream/80">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-ghee-light" aria-hidden />
-            <span>{brand.farmAddress}</span>
+            <span>
+              {brand.farmAddress}
+              <a
+                href={brand.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 block font-semibold text-cream underline-offset-4 hover:text-ghee-light hover:underline"
+              >
+                Get directions on Google Maps
+              </a>
+            </span>
           </p>
           <p className="flex gap-3 text-cream/80">
             <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-ghee-light" aria-hidden />
@@ -161,7 +164,7 @@ export function FloatingWhatsApp() {
 }
 
 export function Marquee() {
-  const words = ["100% Pure", "Untouched", "Lab-Tested", brand.shortTagline, "A2 Sahiwal", "Glass bottles", "Before 7 AM"];
+  const words = ["100% Pure", "Untouched", "Farm Fresh", brand.shortTagline, "A2 Sahiwal", "Glass bottles", "Before 7 AM"];
   const row = [...words, ...words];
   return (
     <div className="overflow-hidden border-y border-forest/10 bg-cream py-4" aria-hidden>
