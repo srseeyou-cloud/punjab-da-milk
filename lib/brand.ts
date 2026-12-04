@@ -9,10 +9,9 @@ export const brand = {
   tagline: "Punjab ke khet se seedha aapki rasoi tak — 100% Pure, Untouched & Lab-Tested",
   shortTagline: "Punjab ke khet se seedha aapki rasoi tak",
 
-  // PLACEHOLDER: real WhatsApp business number, digits only with country code
-  whatsapp: "910000000000",
-  // PLACEHOLDER
-  phoneDisplay: "+91 00000 00000",
+  // WhatsApp and call number, digits only with country code (from Sourav, 2026-12-04)
+  whatsapp: "917508244127",
+  phoneDisplay: "+91 75082 44127",
   domain: "punjabdamilk.com",
   siteUrl: "https://punjabdamilk.com",
   // Works only after a mailbox is set up for the domain (e.g. Zoho Mail or Google Workspace)
@@ -30,6 +29,7 @@ export const brand = {
     facebook: "",
     youtube: "",
   },
+  city: "Jalandhar",
   deliveryCutoff: "7:00 AM",
   trialPrice: 99,
 } as const;

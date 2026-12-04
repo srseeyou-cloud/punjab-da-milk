@@ -128,9 +128,11 @@ export function Dahi({ className = "" }: { className?: string }) {
 export function ProductVisual({ visual, className = "" }: { visual: string; className?: string }) {
   switch (visual) {
     case "cow":
-      return <MilkBottle className={className} />;
+      return <MilkBottle className={className} label="Cow" sub="FRESH" />;
     case "buffalo":
       return <MilkBottle className={className} milk="#FFF7E2" cap="#2E7D32" label="A+" sub="BUFFALO" level={100} slow />;
+    case "sahiwal":
+      return <MilkBottle className={className} />;
     case "ghee":
       return <GheePot className={className} />;
     case "paneer":

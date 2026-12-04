@@ -1,5 +1,6 @@
 import { BasketProvider } from "./BasketContext";
 import { BatchTrace } from "./BatchTrace";
+import { DeliveryAreas } from "./DeliveryAreas";
 import { FAQ } from "./FAQ";
 import { FloatingWhatsApp, Footer, Marquee, MobileCTA } from "./Footer";
 import { Header } from "./Header";
@@ -21,6 +22,7 @@ export function Site() {
         <PurityJourney />
         <PlanBuilder />
         <Products />
+        <DeliveryAreas />
         <PurityPromise />
         <BatchTrace />
         <Testimonials />

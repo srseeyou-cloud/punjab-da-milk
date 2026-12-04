@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Youtube } from "lucide-react";
 import { brand, waLink } from "@/lib/brand";
-import { pincodes } from "@/lib/data";
+import { deliveryAreas } from "@/lib/data";
 import { Logo } from "./Illustrations";
 
 const socials = [
@@ -13,20 +12,6 @@ const socials = [
 ].filter((s) => s.href);
 
 export function Footer() {
-  const [pin, setPin] = useState("");
-  const [result, setResult] = useState<null | { ok: boolean; text: string }>(null);
-
-  const check = (e: FormEvent) => {
-    e.preventDefault();
-    if (!/^\d{6}$/.test(pin)) return setResult({ ok: false, text: "Enter a 6-digit pin code." });
-    const city = pincodes[pin];
-    setResult(
-      city
-        ? { ok: true, text: `Yes! We deliver to ${pin} (${city}) every morning before ${brand.deliveryCutoff}.` }
-        : { ok: false, text: `We're not in ${pin} yet. Message us and we'll tell you when we arrive.` },
-    );
-  };
-
   return (
     <footer className="bg-forest pb-28 text-cream lg:pb-0">
       <div className="wrap border-b border-cream/10 py-16 sm:py-20">
@@ -84,29 +69,17 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2 lg:col-span-1">
-          <p className="eyebrow !text-ghee-light">Do we deliver to you?</p>
-          <form onSubmit={check} className="mt-4 flex gap-2 rounded-full bg-cream p-1.5">
-            <label htmlFor="pincode" className="sr-only">
-              Pin code
-            </label>
-            <input
-              id="pincode"
-              inputMode="numeric"
-              maxLength={6}
-              value={pin}
-              onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-              placeholder="Enter pin code, e.g. 141001"
-              className="num min-w-0 flex-1 bg-transparent px-4 text-earth outline-none placeholder:text-earth/45"
-            />
-            <button type="submit" className="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream hover:bg-forest-600">
-              Check
-            </button>
-          </form>
-          {result && (
-            <p role="status" className={`mt-3 text-sm ${result.ok ? "text-ghee-light" : "text-cream/80"}`}>
-              {result.text}
-            </p>
-          )}
+          <p className="eyebrow !text-ghee-light">We deliver in {brand.city}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {deliveryAreas.map((a) => (
+              <li key={a} className="rounded-full border border-cream/20 bg-cream/5 px-3 py-1.5 text-sm text-cream/85">
+                {a}
+              </li>
+            ))}
+          </ul>
+          <a href="#delivery" className="mt-3 inline-block text-sm text-ghee-light underline underline-offset-4">
+            Not on the list? Ask us on WhatsApp
+          </a>
 
           {socials.length > 0 && (
             <>

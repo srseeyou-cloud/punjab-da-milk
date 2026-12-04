@@ -1,12 +1,14 @@
 import { brand } from "./brand";
 
-/* PLACEHOLDER: every price, fat value and lab number in this file is sample data. */
+/* Milk and ghee prices are real (from Sourav, 2026-12-04).
+   PLACEHOLDER: paneer, dahi and lassi prices, fat values and lab numbers are still sample data. */
 
-export type MilkType = "cow" | "buffalo";
+export type MilkType = "cow" | "sahiwal" | "buffalo";
 
 export const milkPrices: Record<MilkType, { name: string; short: string; perLitre: number }> = {
-  cow: { name: "A2 Sahiwal Cow Milk", short: "A2 Cow", perLitre: 110 },
-  buffalo: { name: "Murrah Buffalo Milk", short: "Buffalo", perLitre: 90 },
+  cow: { name: "Farm Fresh Cow Milk", short: "Cow", perLitre: 75 },
+  sahiwal: { name: "A2 Sahiwal Cow Milk", short: "A2 Sahiwal", perLitre: 120 },
+  buffalo: { name: "Murrah Buffalo Milk", short: "Buffalo", perLitre: 95 },
 };
 
 /* Stock photos from Unsplash (free licence). Replace with real photos of your own farm when you have them. */
@@ -14,11 +16,14 @@ const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?au
 
 export const images = {
   hero: { src: u("1527153857715-3908f2ae5e81", 1600), alt: "Cows grazing on a green farm pasture at sunrise" },
-  milkPour: { src: u("1550583724-b2692b85b150", 800), alt: "Fresh creamy milk being poured into a glass" },
+  // Real photos from Sourav (public/images)
+  milkPour: { src: "/images/glass-bottles.jpg", alt: "Rows of fresh milk in glass bottles, ready for the morning delivery" },
+  delivery: { src: "/images/doorstep-delivery.jpg", alt: "Our delivery partner on a scooter with insulated milk bags" },
+  flyer: { src: "/images/punjab-da-milk-flyer.jpg", alt: "Punjab Da Milk flyer: cow milk ₹75 per litre, buffalo milk ₹95 per litre, delivery areas and contact number" },
   farm: { src: u("1500595046743-cd271d694d30", 800), alt: "Clean, open farm where our cattle are raised" },
 };
 
-export type Visual = "cow" | "buffalo" | "ghee" | "paneer" | "dahi";
+export type Visual = "cow" | "sahiwal" | "buffalo" | "ghee" | "paneer" | "dahi";
 
 export const products: {
   id: string;
@@ -34,12 +39,25 @@ export const products: {
   image?: { src: string; alt: string };
 }[] = [
   {
-    id: "a2-cow",
-    name: "Farm Fresh A2 Sahiwal Cow Milk",
+    id: "cow",
+    name: "Farm Fresh Cow Milk",
     visual: "cow",
     pack: "1 L glass bottle",
-    fat: "3.8 – 4.5%",
+    fat: "3.5 – 4%",
     price: milkPrices.cow.perLitre,
+    unit: "per litre",
+    deposit: "₹50 refundable bottle deposit",
+    note: "Everyday desi cow milk, chilled and delivered the same morning. Great value for chai and the whole family.",
+    tag: "Everyday value",
+    image: { src: "/images/cow-milk-bottles.jpg", alt: "Fresh cow milk in glass bottles with gold caps" },
+  },
+  {
+    id: "a2-cow",
+    name: "Farm Fresh A2 Sahiwal Cow Milk",
+    visual: "sahiwal",
+    pack: "1 L glass bottle",
+    fat: "3.8 – 4.5%",
+    price: milkPrices.sahiwal.perLitre,
     unit: "per litre",
     deposit: "₹50 refundable bottle deposit",
     note: "Light, naturally sweet and easy on the stomach. The one kids ask for.",
@@ -61,14 +79,25 @@ export const products: {
   },
   {
     id: "ghee",
-    name: "Traditional Bilona Cow Ghee",
+    name: "Desi Cow Ghee",
+    visual: "ghee",
+    pack: "500 ml jar",
+    fat: "99.5% milk fat",
+    price: 850,
+    unit: "per 500 ml",
+    deposit: "No deposit",
+    note: "Pure desi cow ghee, slow-cooked for that danedaar texture and rich aroma.",
+  },
+  {
+    id: "sahiwal-ghee",
+    name: "A2 Sahiwal Bilona Ghee",
     visual: "ghee",
     pack: "500 ml clay pot",
     fat: "99.5% milk fat",
-    price: 1450,
+    price: 1150,
     unit: "per 500 ml",
     deposit: "No deposit, the pot is yours",
-    note: "Curd hand-churned with a wooden bilona, slow-cooked on a wood fire.",
+    note: "Curd from our Sahiwal cows, hand-churned with a wooden bilona and slow-cooked on a wood fire.",
     tag: "Traditional Bilona",
     image: { src: u("1628088062854-d1870b4553da", 600), alt: "Golden bilona cow ghee in a jar" },
   },
@@ -247,6 +276,12 @@ export const testimonials = [
   },
 ];
 
+/* Delivery areas (from Sourav's flyer, 2026-12-04) */
+export const deliveryAreas = ["Kapurthala Chowk", "Maqsudan", "Kabir Nagar", "Workshop Chowk", "Adarsh Nagar"];
+function deliveryAreasText() {
+  return deliveryAreas.slice(0, -1).join(", ") + " and " + deliveryAreas[deliveryAreas.length - 1];
+}
+
 export const faqs = [
   {
     q: "How do glass bottle returns and recycling work?",
@@ -265,8 +300,8 @@ export const faqs = [
     a: "Yes. Pause from WhatsApp or your account before 9 PM and the next morning's delivery stops. Pick a return date and it restarts on its own. There are no charges for paused days.",
   },
   {
-    q: "Where in Punjab / NCR do you deliver?",
-    a: "We currently deliver across Ludhiana, Chandigarh tricity (Mohali, Panchkula, Zirakpur) and parts of Gurugram and South Delhi. Check your pin code in the footer below. We open new areas every month.",
+    q: "Where do you deliver?",
+    a: `Right now we deliver in ${brand.city}: ${deliveryAreasText()}. Not on the list? Message us on WhatsApp and we will tell you when we reach your area.`,
   },
   {
     q: "What does A2 milk mean?",
@@ -278,17 +313,3 @@ export const faqs = [
   },
 ];
 
-/* PLACEHOLDER: replace with your real serviceable pin codes */
-export const pincodes: Record<string, string> = {
-  "141001": "Ludhiana",
-  "141002": "Ludhiana",
-  "141012": "Ludhiana",
-  "160017": "Chandigarh",
-  "160022": "Chandigarh",
-  "160062": "Mohali",
-  "134109": "Panchkula",
-  "140603": "Zirakpur",
-  "122001": "Gurugram",
-  "122002": "Gurugram",
-  "110017": "New Delhi",
-};

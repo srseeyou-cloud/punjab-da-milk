@@ -11,7 +11,7 @@ const links = [
   { href: "#purity", label: "Milk Purity Guarantee" },
   { href: "#products", label: "Products" },
   { href: "#plan", label: "Subscriptions" },
-  { href: "#trace", label: "Trace Your Batch" },
+  { href: "#delivery", label: "Delivery Areas" },
 ];
 
 export function Header() {
