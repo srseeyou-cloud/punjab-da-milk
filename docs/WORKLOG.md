@@ -28,3 +28,4 @@ Format: `YYYY-MM-DD · tool · branch` then what changed and what's left.
 - Real WhatsApp/call number +91 75082 44127 in `lib/brand.ts`.
 - Real photos in `public/images/` (bottles, delivery scooter with number plate blurred, flyer). New `DeliveryAreas.tsx` section for Jalandhar areas; footer pin-code checker replaced by the area list.
 - **Left to do:** FSSAI number, address, real reviews, family count.
+- 2026-12-04 (Claude Code): moved WhatsApp order button to the left (desktop floating button + first in phone bottom bar), per Sourav.
